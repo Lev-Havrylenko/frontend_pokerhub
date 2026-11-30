@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ігровий стіл — PokerHub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Єдина шапка сайту -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="PokerHub — На головну">
+        <span class="logo-icon" aria-hidden="true">♠</span>
+        <span class="logo-text">Poker<strong>Hub</strong></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Головна навігація">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Головна</a></li>
+          <li><a href="lobby.html" class="nav-link">Лобі кімнат</a></li>
+          <li><a href="table.html" class="nav-link active" aria-current="page">Ігровий стіл</a></li>
+          <li><a href="leaderboard.html" class="nav-link">Рейтинг</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <span class="balance-badge" aria-label="Поточний баланс фішок">
+          <span class="chip-dot" aria-hidden="true"></span> 3 000 фішок
+        </span>
+        <a href="leaderboard.html#auth-section" class="btn btn-outline">Аккаунт</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="table-page-main">
+    <div class="container">
+
+      <!-- Верхня панель кімнати -->
+      <div class="room-topbar">
+        <div class="room-title-group">
+          <a href="lobby.html" class="btn btn-secondary btn-sm">&larr; Вийти в лобі</a>
+          <h1 id="active-room-title">Кімната: Техаський Холдем (6-max)</h1>
+        </div>
+        <div class="room-limits-badge">
+          Блайнди: <strong>50 / 100</strong> &bull; Режим: <strong>Без депозитів</strong>
+        </div>
+      </div>
+
+      <!-- Двоколонкова сітка: 75% Ігровий стіл + 25% Чат столу -->
+      <div class="game-workspace">
+
+        <!-- Ліва колонка: Арена столу + Панель дій -->
+        <section class="table-column" aria-label="Ігрова зона столу">
+          <div class="poker-arena">
+            <!-- Овальне зелене сукно -->
+            <div class="poker-felt">
+              <!-- Загальний банк -->
+              <div class="pot-display" role="status" aria-live="polite">
+                <span class="pot-label">Загальний банк (Pot)</span>
+                <strong class="pot-amount" id="pot-value">150 фішок</strong>
+              </div>
+
+              <!-- 5 спільних карт (Борд) -->
+              <div class="board-cards" id="board-cards" aria-label="Спільні карти на столі">
+                <span class="table-card">A♠</span>
+                <span class="table-card" data-suit="red">K♥</span>
+                <span class="table-card">10♠</span>
+                <span class="table-card card-back" aria-label="Закрита карта терну"></span>
+                <span class="table-card card-back" aria-label="Закрита карта ріверу"></span>
+              </div>
+
+              <span class="table-watermark" aria-hidden="true">POKERHUB &bull; TEXAS HOLD'EM</span>
+            </div>
+
+            <!-- 6 місць навколо столу (position: absolute) -->
+            <!-- Місце 1: Верхній лівий -->
+            <div class="player-seat seat-1 is-empty" data-seat="1">
+              <span class="seat-empty-label">+ Вільне місце</span>
+            </div>
+
+            <!-- Місце 2: Верхній центральний -->
+            <div class="player-seat seat-2 is-empty" data-seat="2">
+              <span class="seat-empty-label">+ Вільне місце</span>
+            </div>
+
+            <!-- Місце 3: Верхній правий -->
+            <div class="player-seat seat-3 is-empty" data-seat="3">
+              <span class="seat-empty-label">+ Вільне місце</span>
+            </div>
+
+            <!-- Місце 4: Нижній правий -->
+            <div class="player-seat seat-4 is-empty" data-seat="4">
+              <span class="seat-empty-label">+ Вільне місце</span>
+            </div>
+
+            <!-- Місце 5: Нижній центральний (Твій слот гравця) -->
+            <div class="player-seat seat-5 is-hero" data-seat="5">
+              <span class="dealer-button" title="Дилер (Dealer)">D</span>
+              <div class="hero-cards" id="hero-cards" aria-label="Ваші кишенькові карти">
+                <span class="table-card">Q♠</span>
+                <span class="table-card" data-suit="red">J♦</span>
+              </div>
+              <div class="player-plate">
+                <div class="player-plate-top">
+                  <strong class="player-name">Ви (Lev)</strong>
+                  <span class="rank-pill rank-bronze">Bronze</span>
+                </div>
+                <span class="player-stack" id="hero-stack">2 850 фішок</span>
+              </div>
+            </div>
+
+            <!-- Місце 6: Нижній лівий -->
+            <div class="player-seat seat-6 is-empty" data-seat="6">
+              <span class="seat-empty-label">+ Вільне місце</span>
+            </div>
+          </div>
+
+          <!-- Панель дій гравця під столом -->
+          <div class="action-controls-bar" role="region" aria-label="Панель керування ставками">
+            <div class="action-buttons">
+              <button type="button" class="btn btn-danger" id="btn-fold">Пас (Fold)</button>
+              <button type="button" class="btn btn-secondary" id="btn-call">Кол (Call 100)</button>
+              <button type="button" class="btn btn-gold" id="btn-raise">Рейз (Raise)</button>
+            </div>
+
+            <div class="bet-slider-box">
+              <label for="raise-range">Розмір ставки: <strong id="raise-amount-label">200</strong> фішок</label>
+              <input type="range" id="raise-range" name="raiseAmount" min="100" max="2850" step="50" value="200">
+            </div>
+          </div>
+        </section>
+
+        <!-- Права колонка (25%): Чат столу та лог дій -->
+        <aside class="chat-column" aria-labelledby="chat-heading">
+          <div class="chat-header">
+            <h2 id="chat-heading">Чат та лог столу</h2>
+            <span class="online-indicator">Онлайн</span>
+          </div>
+
+          <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
+            <div class="chat-msg system-msg">
+              <strong>Система:</strong> Кімната створена. Очікування підключення гравців...
+            </div>
+            <div class="chat-msg system-msg">
+              <strong>Дилер:</strong> На стіл викладено флоп (A♠ K♥ 10♠).
+            </div>
+            <div class="chat-msg user-msg">
+              <div class="msg-meta">
+                <span class="msg-author">Lev (Ви):</span>
+                <button type="button" class="report-btn" title="Поскаржитись на повідомлення" aria-label="Надіслати скаргу">⚠</button>
+              </div>
+              <p>Усім вдалої гри за столом!</p>
+            </div>
+          </div>
+
+          <form id="table-chat-form" class="chat-input-form">
+            <label for="chat-input" class="visually-hidden">Повідомлення в чат столу</label>
+            <input
+              type="text"
+              id="chat-input"
+              placeholder="Написати в чат..."
+              maxlength="120"
+              required
+            >
+            <button type="submit" class="btn btn-primary btn-sm" aria-label="Надіслати повідомлення">&rarr;</button>
+          </form>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 <strong>PokerHub</strong> — Навчальний проєкт з дисципліни «Frontend-розробка» (КПІ, гр. КМ-52).</p>
+      <nav aria-label="Додаткова навігація">
+        <a href="index.html">Правила</a> &bull;
+        <a href="lobby.html">Кімнати</a> &bull;
+        <a href="leaderboard.html">Рейтинг</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

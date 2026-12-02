@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лобі кімнат — PokerHub</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Єдина шапка сайту -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="PokerHub — На головну">
+        <span class="logo-icon" aria-hidden="true">♠</span>
+        <span class="logo-text">Poker<strong>Hub</strong></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Головна навігація">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Головна</a></li>
+          <li><a href="lobby.html" class="nav-link active" aria-current="page">Лобі кімнат</a></li>
+          <li><a href="table.html" class="nav-link">Ігровий стіл</a></li>
+          <li><a href="leaderboard.html" class="nav-link">Рейтинг</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <span class="balance-badge" aria-label="Поточний баланс фішок">
+          <span class="chip-dot" aria-hidden="true"></span> 3 000 фішок
+        </span>
+        <a href="leaderboard.html#auth-section" class="btn btn-outline">Аккаунт</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="section-block">
+    <div class="container">
+      <header class="page-header">
+        <h1>Лобі ігрових кімнат</h1>
+        <p class="section-lead">
+          Обирайте активний стіл відповідно до вашого банкролу та рангу або створіть власну кімнату з потрібними блайндами.
+        </p>
+      </header>
+
+      <!-- Двоколонковий дашборд: зліва список столів, справа форма створення -->
+      <div class="lobby-layout">
+
+        <!-- Ліва колонка: Фільтр + Список кімнат -->
+        <section aria-labelledby="rooms-list-heading">
+          <div class="filter-bar" role="region" aria-label="Фільтр столів за блайндами">
+            <span class="filter-label">Фільтр за лімітами (SB / BB):</span>
+            <div class="filter-buttons">
+              <button type="button" class="filter-chip active" data-filter="all">Усі столи</button>
+              <button type="button" class="filter-chip" data-filter="low">10 / 20 (Новачки)</button>
+              <button type="button" class="filter-chip" data-filter="mid">50 / 100 (Середній)</button>
+              <button type="button" class="filter-chip" data-filter="high">250 / 500 (Профі)</button>
+            </div>
+          </div>
+
+          <h2 id="rooms-list-heading" class="visually-hidden">Доступні ігрові кімнати</h2>
+
+          <div class="rooms-list" id="rooms-container">
+            <div class="empty-rooms-state" id="empty-rooms-msg">
+              <span class="empty-icon" aria-hidden="true">♠</span>
+              <h3>Активних кімнат наразі немає</h3>
+              <p>Створіть першу ігрову кімнату у формі праворуч, обравши бажані блайнди та кількість місць.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Права колонка: Форма створення нової кімнати -->
+        <aside class="create-room-panel" aria-labelledby="create-room-heading">
+          <h2 id="create-room-heading">Створити кімнату</h2>
+          <p class="form-subtitle">Налаштуйте ліміти ставок та кількість місць для вашого столу.</p>
+
+          <form id="create-room-form" action="table.html" method="get" class="styled-form">
+            <!-- 1. Текстове поле-->
+            <div class="form-group">
+              <label for="room-name">Назва кімнати *</label>
+              <input
+                type="text"
+                id="room-name"
+                name="roomName"
+                placeholder="Наприклад: Вечірній Холдем"
+                required
+                minlength="3"
+                maxlength="32"
+              >
+            </div>
+
+            <!-- 2. Випадаючий список  -->
+            <div class="form-group">
+              <label for="room-blinds">Ліміт ставок (Small / Big Blind) *</label>
+              <select id="room-blinds" name="blinds">
+                <option value="10/20">10 / 20 — Початковий рівень (Bronze)</option>
+                <option value="50/100" selected>50 / 100 — Середній рівень (Silver)</option>
+                <option value="250/500">250 / 500 — Високі ставки (Gold+)</option>
+              </select>
+            </div>
+
+            <!-- Числове поле -->
+            <div class="form-group">
+              <label for="room-buyin">Мінімальний вхід (Buy-in, фішок) *</label>
+              <input
+                type="number"
+                id="room-buyin"
+                name="buyIn"
+                value="1000"
+                min="200"
+                max="50000"
+                step="100"
+                required
+              >
+            </div>
+
+            <!-- Радіокнопки -->
+            <fieldset class="form-group radio-fieldset">
+              <legend>Максимум гравців за столом</legend>
+              <div class="radio-row">
+                <label class="radio-option">
+                  <input type="radio" name="maxPlayers" value="2">
+                  <span>2 (Дуель)</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="maxPlayers" value="6" checked>
+                  <span>6 (Класика)</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="maxPlayers" value="9">
+                  <span>9 (Повний)</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Багаторядкове поле -->
+            <div class="form-group">
+              <label for="room-notes">Примітка або правила столу</label>
+              <textarea
+                id="room-notes"
+                name="notes"
+                rows="3"
+                placeholder="Короткий опис для учасників (необов'язково)..."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-full">Створити та увійти</button>
+          </form>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 <strong>PokerHub</strong> — Навчальний проєкт з дисципліни «Frontend-розробка» (КПІ, гр. КМ-52).</p>
+      <nav aria-label="Додаткова навігація">
+        <a href="index.html">Правила</a> &bull;
+        <a href="lobby.html">Кімнати</a> &bull;
+        <a href="leaderboard.html">Рейтинг</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

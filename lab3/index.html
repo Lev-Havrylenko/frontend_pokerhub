@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PokerHub — Онлайн Техаський Холдем</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="PokerHub — На головну">
+        <span class="logo-icon" aria-hidden="true">♠</span>
+        <span class="logo-text">Poker<strong>Hub</strong></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Головна навігація">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active" aria-current="page">Головна</a></li>
+          <li><a href="lobby.html" class="nav-link">Лобі кімнат</a></li>
+          <li><a href="table.html" class="nav-link">Ігровий стіл</a></li>
+          <li><a href="leaderboard.html" class="nav-link">Рейтинг</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <span class="balance-badge" aria-label="Поточний баланс фішок">
+          <span class="chip-dot" aria-hidden="true"></span> 3 000 фішок
+        </span>
+        <a href="leaderboard.html#auth-section" class="btn btn-outline">Аккаунт</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Віджет 4-годинного бонусу -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <p class="eyebrow">Texas Hold'em • Безкоштовна турнірна платформа</p>
+          <h1 id="hero-title">Класичний покер.<br>Чесна стратегія без депозитів.</h1>
+          <p class="hero-subtitle">
+            Обирай столи з потрібними блайндами, створюй приватні кімнати для друзів 
+            та підіймайся від Bronze до Poker Master у загальному рейтингу.
+          </p>
+          <div class="hero-buttons">
+            <a href="lobby.html" class="btn btn-primary">Грати зараз</a>
+            <a href="#rules-section" class="btn btn-secondary">Вивчити правила</a>
+          </div>
+        </div>
+
+        <!-- Віджет безкоштовного бонусу на 1500 фішок раз на 4 години -->
+        <aside id="bonus-widget" class="bonus-card" aria-labelledby="bonus-heading">
+          <span class="floating-badge">Раз на 4 години</span>
+          <h2 id="bonus-heading">Безкоштовні фішки</h2>
+          <p class="bonus-desc">
+            Жодних реальних грошей. Поповнюй ігровий стек кожні 4 години, щоб продовжувати гру.
+          </p>
+          <div class="timer-box" role="timer" aria-live="polite">
+            <span class="timer-label">До наступного нарахування:</span>
+            <strong class="timer-value" id="bonus-timer">00:00:00</strong>
+          </div>
+          <button type="button" class="btn btn-gold btn-full" id="claim-bonus-btn">
+            Забрати +1 500 фішок
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Інтерактивна схема столу з картою посилань-->
+    <section id="rules-section" class="section-block" aria-labelledby="map-heading">
+      <div class="container">
+        <h2 id="map-heading" class="section-title">Як влаштований ігровий стіл</h2>
+        <p class="section-lead">
+          Натисніть на будь-яку зону схеми столу, 
+          щоб перейти до пояснення відповідної механіки.
+        </p>
+
+        <figure class="table-diagram-wrapper">
+          <!-- Графічний елемент 1: Схема столу з картою посилань -->
+          <img 
+            src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='360' viewBox='0 0 800 360'%3E%3Crect width='800' height='360' rx='20' fill='%23181c20'/%3E%3Cellipse cx='400' cy='175' rx='320' ry='130' fill='%231b5e20' stroke='%23d4af37' stroke-width='6'/%3E%3Crect x='310' y='55' width='180' height='42' rx='21' fill='%23121417' stroke='%23d4af37' stroke-width='2'/%3E%3Ctext x='400' y='81' fill='%23d4af37' font-family='sans-serif' font-size='15' font-weight='bold' text-anchor='middle'%3EЗАГАЛЬНИЙ БАНК (POT)%3C/text%3E%3Cg transform='translate(245, 130)'%3E%3Crect x='0' y='0' width='54' height='78' rx='6' fill='%23ffffff'/%3E%3Ctext x='27' y='45' fill='%23121417' font-family='sans-serif' font-size='20' font-weight='bold' text-anchor='middle'%3EA%E2%99%A0%3C/text%3E%3Crect x='64' y='0' width='54' height='78' rx='6' fill='%23ffffff'/%3E%3Ctext x='91' y='45' fill='%23c62828' font-family='sans-serif' font-size='20' font-weight='bold' text-anchor='middle'%3EK%E2%99%A5%3C/text%3E%3Crect x='128' y='0' width='54' height='78' rx='6' fill='%23ffffff'/%3E%3Ctext x='155' y='45' fill='%23121417' font-family='sans-serif' font-size='20' font-weight='bold' text-anchor='middle'%3EQ%E2%99%A3%3C/text%3E%3Crect x='192' y='0' width='54' height='78' rx='6' fill='%23ffffff'/%3E%3Ctext x='219' y='45' fill='%23c62828' font-family='sans-serif' font-size='20' font-weight='bold' text-anchor='middle'%3EJ%E2%99%A6%3C/text%3E%3Crect x='256' y='0' width='54' height='78' rx='6' fill='%23ffffff'/%3E%3Ctext x='283' y='45' fill='%23121417' font-family='sans-serif' font-size='20' font-weight='bold' text-anchor='middle'%3E10%E2%99%A0%3C/text%3E%3C/g%3E%3Crect x='220' y='245' width='360' height='46' rx='10' fill='%23121417' stroke='%234caf50' stroke-width='2'/%3E%3Ctext x='400' y='273' fill='%23ffffff' font-family='sans-serif' font-size='14' font-weight='bold' text-anchor='middle'%3EДІЇ ГРАВЦЯ: ПАС (FOLD) • КОЛ (CALL) • РЕЙЗ (RAISE)%3C/text%3E%3C/svg%3E"
+            alt="Інтерактивна схема столу Техаського Холдему"
+            usemap="#poker-table-map"
+            width="800"
+            height="360"
+            class="diagram-img"
+          >
+          <map name="poker-table-map">
+            <area shape="rect" coords="310,55,490,97" href="#actions-guide" alt="Загальний банк" title="Перейти до опису ставок та банку">
+            <area shape="rect" coords="245,130,555,208" href="#rounds-guide" alt="Спільні карти борду" title="Перейти до етапів роздачі карт">
+            <area shape="rect" coords="220,245,580,291" href="#actions-guide" alt="Панель дій гравця" title="Перейти до пояснення дій гравця">
+          </map>
+          <figcaption class="diagram-caption">
+            Інтерактивна мапа столу
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Послідовність етапів та базові дії -->
+    <section class="section-block section-dark-alt" aria-labelledby="flow-heading">
+      <div class="container">
+        <h2 id="flow-heading" class="section-title">Хід роздачі та базові дії</h2>
+        <p class="section-lead">
+          Кожен гравець отримує 2 закриті карти, а на стіл поступово викладаються 5 спільних. 
+          Ваша ціль на гру — зібрати найкращу 5-карткову комбінацію.
+        </p>
+
+        <div class="rules-grid">
+          <!-- Нумерований список -->
+          <article id="rounds-guide" class="info-panel">
+            <h3>Етапи роздачі (Раунди торгів)</h3>
+            <ol class="styled-ol">
+              <li>
+                <strong>Префлоп (Pre-flop):</strong> кожен гравець отримує по 2 карти. 
+                Двоє гравців зліва від дилера ставлять обов'язкові ставки — <em>Small Blind</em> та <em>Big Blind</em> (Small Blind = двум Big Dlind).
+              </li>
+              <li>
+                <strong>Флоп (Flop):</strong> дилер відкриває перші 3 спільні карти в центрі столу. Починається нове коло торгів.
+              </li>
+              <li>
+                <strong>Терн (Turn):</strong> на стіл викладається 4-та спільна карта. Ставки зазвичай зростають.
+              </li>
+              <li>
+                <strong>Рівер (River) та Шоудаун:</strong> відкривається остання 5-та карта. Після фінальних ставок гравці відкривають карти, і найкраща комбінація забирає весь банк.
+              </li>
+            </ol>
+          </article>
+
+          <!-- Маркований список  -->
+          <article id="actions-guide" class="info-panel">
+            <h3>Словник дій гравця</h3>
+            <ul class="styled-ul">
+              <li>
+                <strong>Пас (Fold):</strong> скинути карти та вийти з поточної роздачі, не втрачаючи додаткових фішок.
+              </li>
+              <li>
+                <strong>Чек (Check):</strong> пропустити хід, якщо ніхто перед вами не підвищував ставку.
+              </li>
+              <li>
+                <strong>Кол (Call):</strong> зрівняти поточну найвищу ставку за столом, щоб залишитися в грі.
+              </li>
+              <li>
+                <strong>Рейз (Raise):</strong> підвищити ставку, змушуючи суперників платити більше або здатися.
+              </li>
+              <li>
+                <strong>Ол-ін (All-in):</strong> поставити всі свої фішки, що залишилися в стеку, на кін роздачі.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Сітка покерних комбінацій (від найсильнішої до найслабшої) -->
+    <section class="section-block" aria-labelledby="hands-heading">
+      <div class="container">
+        <h2 id="hands-heading" class="section-title">Старшинство комбінацій у Техаському Холдемі</h2>
+        <p class="section-lead">
+          Комбінації наведені в порядку спадання сили — від непереможного Роял-Флешу до Старшої карти.
+        </p>
+
+        <div class="hands-grid">
+          <article class="hand-card">
+            <div class="hand-header">
+              <span class="hand-rank">#1</span>
+              <h3>Роял-Флеш</h3>
+            </div>
+            <div class="mini-cards" aria-label="Приклад: Туз, Король, Дама, Валет, Десятка пік">
+              <span class="playing-card">A♠</span>
+              <span class="playing-card">K♠</span>
+              <span class="playing-card">Q♠</span>
+              <span class="playing-card">J♠</span>
+              <span class="playing-card">10♠</span>
+            </div>
+            <p>Найвища можлива комбінація: від десятки до туза однієї масті.</p>
+          </article>
+
+          <article class="hand-card">
+            <div class="hand-header">
+              <span class="hand-rank">#2</span>
+              <h3>Стріт-Флеш</h3>
+            </div>
+            <div class="mini-cards">
+              <span class="playing-card" data-suit="red">9♥</span>
+              <span class="playing-card" data-suit="red">8♥</span>
+              <span class="playing-card" data-suit="red">7♥</span>
+              <span class="playing-card" data-suit="red">6♥</span>
+              <span class="playing-card" data-suit="red">5♥</span>
+            </div>
+            <p>П'ять послідовних карт однієї масті.</p>
+          </article>
+
+          <article class="hand-card">
+            <div class="hand-header">
+              <span class="hand-rank">#3</span>
+              <h3>Каре (Four of a Kind)</h3>
+            </div>
+            <div class="mini-cards">
+              <span class="playing-card">A♠</span>
+              <span class="playing-card" data-suit="red">A♥</span>
+              <span class="playing-card" data-suit="red">A♦</span>
+              <span class="playing-card">A♣</span>
+              <span class="playing-card">K♠</span>
+            </div>
+            <p>Чотири карти однакового номіналу та одна додаткова карта (кікер).</p>
+          </article>
+
+          <article class="hand-card">
+            <div class="hand-header">
+              <span class="hand-rank">#4</span>
+              <h3>Фулл-Хаус (Full House)</h3>
+            </div>
+            <div class="mini-cards">
+              <span class="playing-card">K♠</span>
+              <span class="playing-card" data-suit="red">K♥</span>
+              <span class="playing-card">K♣</span>
+              <span class="playing-card" data-suit="red">10♦</span>
+              <span class="playing-card">10♠</span>
+            </div>
+            <p>Трійка карт одного номіналу плюс пара карт іншого номіналу.</p>
+          </article>
+
+          <article class="hand-card">
+            <div class="hand-header">
+              <span class="hand-rank">#5</span>
+              <h3>Флеш (Flush)</h3>
+            </div>
+            <div class="mini-cards">
+              <span class="playing-card" data-suit="red">A♦</span>
+              <span class="playing-card" data-suit="red">J♦</span>
+              <span class="playing-card" data-suit="red">8♦</span>
+              <span class="playing-card" data-suit="red">6♦</span>
+              <span class="playing-card" data-suit="red">2♦</span>
+            </div>
+            <p>Будь-які п'ять карт однієї масті, що йдуть не по порядку.</p>
+          </article>
+
+          <article class="hand-card">
+            <div class="hand-header">
+              <span class="hand-rank">#6</span>
+              <h3>Стріт (Straight)</h3>
+            </div>
+            <div class="mini-cards">
+              <span class="playing-card">8♣</span>
+              <span class="playing-card" data-suit="red">7♦</span>
+              <span class="playing-card">6♠</span>
+              <span class="playing-card" data-suit="red">5♥</span>
+              <span class="playing-card">4♣</span>
+            </div>
+            <p>П'ять послідовних карт різних мастей.</p>
+          </article>
+          <article class="hand-card">
+            <div class="hand-header">
+              <span class="hand-rank">#7</span>
+              <h3>Сет / Трійка (Three of a Kind)</h3>
+            </div>
+            <div class="mini-cards">
+              <span class="playing-card">Q♠</span>
+              <span class="playing-card" data-suit="red">Q♥</span>
+              <span class="playing-card">Q♣</span>
+              <span class="playing-card" data-suit="red">9♦</span>
+              <span class="playing-card">4♠</span>
+            </div>
+            <p>Три карти одного номіналу та дві непарні карти.</p>
+          </article>
+
+          <article class="hand-card">
+            <div class="hand-header">
+              <span class="hand-rank">#8</span>
+              <h3>Дві пари (Two Pair)</h3>
+            </div>
+            <div class="mini-cards">
+              <span class="playing-card" data-suit="red">J♥</span>
+              <span class="playing-card">J♠</span>
+              <span class="playing-card" data-suit="red">8♦</span>
+              <span class="playing-card">8♣</span>
+              <span class="playing-card">A♠</span>
+            </div>
+            <p>Дві різні пари карт одного номіналу та один кікер.</p>
+          </article>
+
+          <article class="hand-card">
+            <div class="hand-header">
+              <span class="hand-rank">#9</span>
+              <h3>Пара (One Pair)</h3>
+            </div>
+            <div class="mini-cards">
+              <span class="playing-card">10♠</span>
+              <span class="playing-card" data-suit="red">10♦</span>
+              <span class="playing-card">K♣</span>
+              <span class="playing-card" data-suit="red">7♥</span>
+              <span class="playing-card">3♠</span>
+            </div>
+            <p>Дві карти однакового номіналу та три різні додаткові карти.</p>
+          </article>
+
+          <article class="hand-card">
+            <div class="hand-header">
+              <span class="hand-rank">#10</span>
+              <h3>Старша карта (High Card)</h3>
+            </div>
+            <div class="mini-cards">
+              <span class="playing-card">A♠</span>
+              <span class="playing-card" data-suit="red">J♦</span>
+              <span class="playing-card">9♣</span>
+              <span class="playing-card" data-suit="red">6♥</span>
+              <span class="playing-card">2♠</span>
+            </div>
+            <p>Якщо жодної комбінації не зібрано, перемагає гравець із найвищою картою.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Відео-туторіал всередині сторінки -->
+    <section class="section-block section-dark-alt" aria-labelledby="video-heading">
+      <div class="container">
+        <h2 id="video-heading" class="section-title">Відео-туторіал для новачків</h2>
+        <p class="section-lead">
+          Короткий відеорозбір правил Техаського Холдему за 5 хвилин прямо на сторінці.
+        </p>
+
+        <figure class="video-wrapper">
+          <div class="video-responsive">
+            <iframe
+              src="https://www.youtube.com/embed/ep1riICX-KU"
+              title="Як грати в покер Техаський Холдем — Відео-інструкція"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <figcaption class="diagram-caption">
+            POKER in 5 Minutes | Quick Poker Guide (Texas Hold'em Style)
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Фіксована плаваюча кнопка швидкого переходу в гру -->
+  <a href="lobby.html" class="fixed-play-btn" aria-label="Швидкий перехід до лобі кімнат">
+    ♠ У лобі
+  </a>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 <strong>PokerHub</strong> — Навчальний проєкт з дисципліни «Frontend-розробка» (КПІ, гр. КМ-52).</p>
+      <nav aria-label="Додаткова навігація">
+        <a href="index.html">Правила</a> &bull;
+        <a href="lobby.html">Кімнати</a> &bull;
+        <a href="leaderboard.html">Рейтинг</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

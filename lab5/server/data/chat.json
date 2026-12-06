@@ -1,0 +1,135 @@
+[
+  {
+    "id": 1,
+    "type": "system",
+    "author": "Сервер",
+    "text": "Історію чату завантажено з файлової системи сервера (data/chat.json).",
+    "time": "00:00"
+  },
+  {
+    "id": 1796600634271,
+    "type": "user",
+    "author": "admin",
+    "text": "ghbdsn",
+    "time": "01:43"
+  },
+  {
+    "id": 1796600642883,
+    "type": "user",
+    "author": "admin",
+    "text": "ghbdsn",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600646199,
+    "type": "user",
+    "author": "admin",
+    "text": "привіт",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600646675,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600646961,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600647188,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600647364,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600647449,
+    "type": "user",
+    "author": "admin",
+    "text": "11",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600647823,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600648004,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600648179,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600648322,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600648394,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600648762,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600649107,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600650427,
+    "type": "user",
+    "author": "admin",
+    "text": "1алала",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600651846,
+    "type": "user",
+    "author": "admin",
+    "text": "фіоіфо",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600654879,
+    "type": "user",
+    "author": "admin",
+    "text": "хахахаха",
+    "time": "01:44"
+  }
+]

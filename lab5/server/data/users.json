@@ -1,0 +1,35 @@
+{
+  "player": {
+    "id": "#1001",
+    "username": "player",
+    "passwordHash": "a0f269275aff7101c1028418a9566a87:92726090116892be3d482fdd968930e63dfa701dac63149a804b94c8cd1aab95e06fb3fd8e274978078b6a426ed372c51d5fd144fa797e82891a5f800503e707",
+    "role": "user",
+    "balance": 3000,
+    "rp": 240,
+    "wins": 4,
+    "avatar": "",
+    "banned": false
+  },
+  "admin": {
+    "id": "#0001",
+    "username": "admin",
+    "passwordHash": "26a4b666e5629c71b4f659e949acb494:ea945f16ba4b28e8c0b822621e7e92486fb2bdcfaaeb85f1add07ac0b7872b04e5e68d0aad3a4193095b1a9617cbbdb9881c8aaafeda177d9b4e0cffd60c0613",
+    "role": "admin",
+    "balance": 38000,
+    "rp": 1850,
+    "wins": 42,
+    "avatar": "",
+    "banned": false
+  },
+  "lev-km52": {
+    "id": "#6548",
+    "username": "lev-km52",
+    "passwordHash": "1cf7d8542c48136475934cc0431c150d:bc9d516787f91b4a68f1d2bc0f80874de55791289934ce720d38f6364ecfae84261a25820424f49838a85b3d4d9b795d516270d24db7411227ca21b221ad0e91",
+    "role": "user",
+    "balance": 2875,
+    "rp": 0,
+    "wins": 0,
+    "avatar": "",
+    "banned": false
+  }
+}

@@ -1,0 +1,212 @@
+[
+  {
+    "id": 1,
+    "type": "system",
+    "author": "Сервер",
+    "text": "Історію чату завантажено з файлової системи сервера (data/chat.json).",
+    "time": "00:00"
+  },
+  {
+    "id": 1796600634271,
+    "type": "user",
+    "author": "admin",
+    "text": "ghbdsn",
+    "time": "01:43"
+  },
+  {
+    "id": 1796600642883,
+    "type": "user",
+    "author": "admin",
+    "text": "ghbdsn",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600646199,
+    "type": "user",
+    "author": "admin",
+    "text": "привіт",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600646675,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600646961,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600647188,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600647364,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600647449,
+    "type": "user",
+    "author": "admin",
+    "text": "11",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600647823,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600648004,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600648179,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600648322,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600648394,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600648762,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600649107,
+    "type": "user",
+    "author": "admin",
+    "text": "1",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600650427,
+    "type": "user",
+    "author": "admin",
+    "text": "1алала",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600651846,
+    "type": "user",
+    "author": "admin",
+    "text": "фіоіфо",
+    "time": "01:44"
+  },
+  {
+    "id": 1796600654879,
+    "type": "user",
+    "author": "admin",
+    "text": "хахахаха",
+    "time": "01:44"
+  },
+  {
+    "id": 1796608979817,
+    "type": "user",
+    "author": "大obsessed大 3-4 pos or suicide マルleproticルマ",
+    "text": "мсссс",
+    "time": "04:02"
+  },
+  {
+    "id": 1796608981208,
+    "type": "user",
+    "author": "大obsessed大 3-4 pos or suicide マルleproticルマ",
+    "text": "ч",
+    "time": "04:03"
+  },
+  {
+    "id": 1796608981504,
+    "type": "user",
+    "author": "大obsessed大 3-4 pos or suicide マルleproticルマ",
+    "text": "ч",
+    "time": "04:03"
+  },
+  {
+    "id": 1796608982753,
+    "type": "user",
+    "author": "大obsessed大 3-4 pos or suicide マルleproticルマ",
+    "text": "яяяя",
+    "time": "04:03"
+  },
+  {
+    "id": 1796608986124,
+    "type": "user",
+    "author": "大obsessed大 3-4 pos or suicide マルleproticルマ",
+    "text": "жопа",
+    "time": "04:03"
+  },
+  {
+    "id": 1796608989190,
+    "type": "user",
+    "author": "大obsessed大 3-4 pos or suicide マルleproticルマ",
+    "text": "вагіна",
+    "time": "04:03"
+  },
+  {
+    "id": 1796609059310,
+    "type": "user",
+    "author": "admin",
+    "text": "ты чмо",
+    "time": "04:04"
+  },
+  {
+    "id": 1796609175090,
+    "type": "user",
+    "author": "大obsessed大 3-4 pos or suicide マルleproticルマ",
+    "text": "жопааааа",
+    "time": "04:06"
+  },
+  {
+    "id": 1796609176616,
+    "type": "user",
+    "author": "大obsessed大 3-4 pos or suicide マルleproticルマ",
+    "text": "пеніс",
+    "time": "04:06"
+  },
+  {
+    "id": 1796609177327,
+    "type": "user",
+    "author": "admin",
+    "text": "я тут бог",
+    "time": "04:06"
+  },
+  {
+    "id": 1796609179719,
+    "type": "user",
+    "author": "大obsessed大 3-4 pos or suicide マルleproticルマ",
+    "text": "вагіна",
+    "time": "04:06"
+  }
+]
